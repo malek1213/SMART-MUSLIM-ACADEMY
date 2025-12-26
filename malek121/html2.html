@@ -1,0 +1,80 @@
+
+
+<div class="main-logo">
+    <img src="logo.jpg" alt="Smart Muslim Academy Logo">
+</div>
+
+> 🔁 غيّر logo.jpg لصورة اللوجو بتاعتك
+
+
+
+
+---
+
+✅ CSS (الستايل + الأنيميشن)
+
+حطه داخل <style> أو ملف CSS خارجي:
+
+.main-logo{
+    width:160px;
+    height:160px;
+    margin:30px auto;
+    border-radius:50%;
+    background:#fff;
+    padding:8px;
+    position:relative;
+    box-shadow:
+        0 15px 40px rgba(255,111,165,.45),
+        inset 0 0 0 4px rgba(255,255,255,.9);
+    animation:logoFloat 4s ease-in-out infinite;
+}
+
+.main-logo img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    z-index:2;
+    position:relative;
+}
+
+/* الهالة الأسطورية */
+.main-logo::after{
+    content:"";
+    position:absolute;
+    inset:-12px;
+    border-radius:50%;
+    background:conic-gradient(
+        #ff6fa5,
+        #ffd1e6,
+        #ffffff,
+        #ffd1e6,
+        #ff6fa5
+    );
+    filter:blur(20px);
+    opacity:.75;
+    z-index:1;
+    animation:logoSpin 7s linear infinite;
+}
+
+/* حركة طيران خفيفة */
+@keyframes logoFloat{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-14px)}
+}
+
+/* دوران الهالة */
+@keyframes logoSpin{
+    from{transform:rotate(0deg)}
+    to{transform:rotate(360deg)}
+}
+
+/* موبايل */
+@media(max-width:768px){
+    .main-logo{
+        width:120px;
+        height:120px;
+    }
+}
+
+
